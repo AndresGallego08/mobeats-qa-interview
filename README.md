@@ -117,19 +117,44 @@ Uno de los tests del suite pasa en verde, pero al equipo le quedó la duda de si
 
 ---
 
-### ✨ Tarea 5 — Escribir un test nuevo *(~20-30 min)*
+### ✨ Tarea 5 — Escribir tests nuevos *(~30-40 min)*
 
-**User story:**
+Implementá **al menos 2 de las siguientes user stories** (la tercera es bonus si te alcanza el tiempo). Tenés libertad total sobre cómo estructurar los tests: page objects, fixtures, helpers, lo que consideres apropiado. Te pedimos que justifiques las decisiones de diseño.
 
-> *Como usuario logueado en SauceDemo, quiero agregar al carrito la **Sauce Labs Backpack** y la **Sauce Labs Bike Light**, eliminar la Backpack desde la página del carrito, y completar la compra. Espero ver el mensaje de confirmación "Thank you for your order!" al finalizar.*
+---
 
-**Criterios de aceptación:**
+**User Story 1 — Flujo completo de compra**
 
+> Como usuario logueado en SauceDemo, quiero agregar al carrito la **Sauce Labs Backpack** y la **Sauce Labs Bike Light**, eliminar la Backpack desde la página del carrito, y completar la compra. Espero ver el mensaje de confirmación "Thank you for your order!" al finalizar.
+
+Criterios de aceptación:
 - El test debe correr de forma independiente (no depende de ningún otro).
 - Debe verificar que después de eliminar la Backpack, queda exactamente 1 ítem en el carrito.
 - Debe completar el checkout y validar el mensaje de éxito.
 
-Tenés libertad total sobre cómo estructurarlo: page objects, fixtures, helpers, lo que consideres apropiado. Te pedimos que justifiques las decisiones de diseño.
+---
+
+**User Story 2 — Validaciones de error en el checkout**
+
+> Como QA, quiero validar que el formulario de checkout no permite continuar cuando faltan campos obligatorios. Si el usuario deja vacío el **First Name**, el **Last Name**, o el **Postal Code**, debe ver un mensaje de error claro indicando cuál campo falta.
+
+Criterios de aceptación:
+- Cubrir los tres escenarios (uno por campo faltante).
+- Validar el texto específico del mensaje de error en cada caso.
+- Si lo considerás apropiado, usá un patrón parametrizado para no repetir código.
+
+---
+
+**User Story 3 — Comportamiento del login con diferentes tipos de usuarios**
+
+> Como QA, quiero validar que el sistema reacciona correctamente al login según el tipo de usuario:
+> - `standard_user` + `secret_sauce` → ingresa exitosamente al inventario
+> - `locked_out_user` + `secret_sauce` → recibe el mensaje "Epic sadface: Sorry, this user has been locked out."
+> - Cualquier usuario inexistente → recibe el mensaje "Epic sadface: Username and password do not match any user in this service"
+
+Criterios de aceptación:
+- Implementalo como **un test parametrizado** (data-driven), no como tres tests separados.
+- Justificá la elección del patrón.
 
 ---
 
