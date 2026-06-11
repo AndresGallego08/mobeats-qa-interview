@@ -14,7 +14,7 @@ test('ordenar productos de menor a mayor precio', async ({ page }) => {
   await expect(page).toHaveURL(/inventory/);
 
   const sortDropdown = page.locator(
-    'xpath=/html/body/div[@id="root"]/div/div[2]/div[1]/div[2]/span/select'
+    'xpath=//select[@data-test="product-sort-container"]'
   );
   await sortDropdown.selectOption('lohi');
 
